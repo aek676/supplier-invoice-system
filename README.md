@@ -134,7 +134,6 @@ Para este proyecto se va a incluir las siguientes dependencias:
 - Spring HATEOAS: Añade hipermedios a las respuestas REST, facilitando la navegación entre recursos relacionados.
 - Spring Data JPA: Para interactuar con la BD de forma declarativa.
 - PostgreSQL Driver: Driver JDBC para conectar a PostgreSQL la app.
-- Testcontainers: Para verificar la conexión antes de hacer el build. Además, se puede utilizar para test de integración con una base de datos real.
 - Spring Boot Actuator: Endpoints de salud/métricas.
 - Lombok: Genera el código repetitivo para reducir el boilerplate.
 
