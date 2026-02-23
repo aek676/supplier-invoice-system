@@ -106,9 +106,39 @@ Para dar respuesta a los casos límite definidos en el análisis, se implementar
 
 ### 2.4. Diseño del Cliente y Testing
 
-Se creará un proyecto independiente que actuará como consumidor de esta API utilizando OpenFeign.
-
 Para cumplir con los requisitos de calidad, se incluirán Tests Unitarios que simularán las respuestas del servidor (mocks) para validar:
 
 1. El correcto mapeo de los JSON a objetos Java en los casos de éxito (200 OK).
 2. La correcta captura y gestión de errores cuando el servidor simule un 404 o un 400.
+
+## 3. Implementación
+
+### 1. Stack Tecnológico
+
+Se va a usar:
+
+- Java 8
+- Gradle 8.14
+- Spring boot 2.7.18
+- PostgreSQL
+- Docker
+- Kubernetes
+
+### 2. Dependencias de Spring Initialzr para cada proyecto
+
+#### 1. supplier-invoice-api
+
+Para este proyecto se va a incluir las siguientes dependencias:
+
+- Spring Web: Para crear la API REST con Controllers y manejar HTTP requests/responses.
+- Spring HATEOAS: Añade hipermedios a las respuestas REST, facilitando la navegación entre recursos relacionados.
+- Spring Data JPA: Para interactuar con la BD de forma declarativa.
+- PostgreSQL Driver: Driver JDBC para conectar a PostgreSQL la app.
+- Testcontainers: Para verificar la conexión antes de hacer el build. Además, se puede utilizar para test de integración con una base de datos real.
+- Spring Boot Actuator: Endpoints de salud/métricas.
+- Lombok: Genera el código repetitivo para reducir el boilerplate.
+
+#### 2. supplier-invoice-client
+
+- Spring Web: Para consumir la API REST del servidor.
+- OpenFeign: Para crear clientes REST declarativos en vez de imperativos como en RestTemplate.
