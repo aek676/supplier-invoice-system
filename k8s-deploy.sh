@@ -54,7 +54,7 @@ kubectl wait --for=condition=available deployment/postgres -n "$NAMESPACE" --tim
 info "  -> Applying REST API..."
 kubectl apply -f "$K8S_DIR/api-rest/"
 
-info "  -> Waiting for REST API to be ready (timeout 30s)..."
+info "  -> Waiting for REST API to be ready (timeout 120s)..."
 kubectl wait --for=condition=available deployment/api-rest -n "$NAMESPACE" --timeout=120s
 
 echo ""
