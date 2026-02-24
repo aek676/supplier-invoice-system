@@ -2,17 +2,19 @@ FROM eclipse-temurin:8-jdk-jammy AS builder
 WORKDIR /app
 
 COPY gradlew .
+COPY gradle ./gradle
+RUN chmod +x ./gradlew
 
-COPY --chown=+x gradle ./gradle
-RUN ./gradlew --version --no-daemon
+ENV GRADLE_OPTS="-Dorg.gradle.daemon=false"
+
+RUN ./gradlew --version
 
 COPY build.gradle settings.gradle ./
 
-RUN ./gradlew dependencies --no-daemon
+RUN ./gradlew dependencies
 
 COPY src src
-
-RUN ./gradlew bootJar --no-daemon
+RUN ./gradlew bootJar
 
 FROM eclipse-temurin:8-jre-alpine AS runner
 WORKDIR /app
