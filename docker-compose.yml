@@ -29,5 +29,21 @@ services:
     ports:
       - 8081:8080
 
+  api-rest:
+    build:
+      context: ./supplier-invoice-api/
+      dockerfile: Dockerfile
+    ports:
+      - 8080:8080
+    env_file:
+      - .env
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_DB=${POSTGRES_DB:-mydatabase}
+      - POSTGRES_USER=${POSTGRES_USER:-myuser}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-secret}
+    depends_on:
+      - postgres
+
 volumes:
   postgres_data:
