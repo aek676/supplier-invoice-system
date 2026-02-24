@@ -23,17 +23,17 @@ public class SupplierInvoiceClientApplication {
   @Bean
   public CommandLineRunner test(SupplierClient supplierClient) {
     return args -> {
-      System.out.println("=== Probando SupplierClient ===");
+      System.out.println("=== Testing SupplierClient ===");
 
       SupplierResponseDTO supplier = supplierClient.getSupplier("A12345678");
-      System.out.println("Proveedor: " + supplier.getName());
+      System.out.println("Supplier: " + supplier.getName());
       System.out.println("Email: " + supplier.getEmail());
 
       InvoiceListResponseDTO invoices = supplierClient.getInvoices(
           "A12345678",
           LocalDate.of(2024, 1, 1),
           LocalDate.of(2024, 12, 31));
-      System.out.println("Facturas: " + invoices.getInvoices().size());
+      System.out.println("Invoices: " + invoices.getInvoices().size());
     };
   }
 
