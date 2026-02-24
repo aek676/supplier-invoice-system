@@ -20,12 +20,12 @@ error() {
 info "Checking required tools..."
 
 if ! command -v minikube &>/dev/null; then
-  error "minikube is not installed. Install it from https://minikube.sigs.k8s.io/docs/start/"
+  error "minikube is not installed. Install it from https://minikube.sigs.k8s.io/docs/start"
 fi
 info "minikube found: $(minikube version --short)"
 
 if ! command -v kubectl &>/dev/null; then
-  error "kubectl is not installed. Install it from https://kubernetes.io/docs/tasks/tools/"
+  error "kubectl is not installed. Install it from https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/"
 fi
 info "kubectl found: $(kubectl version --client --short 2>/dev/null || kubectl version --client)"
 
