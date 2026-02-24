@@ -35,7 +35,7 @@ Necesitaremos dos entidades principales relacionadas entre sí (1 a Muchos):
 1. Proveedor: Almacenará el cif (identificador único), nombre, email, codigo interno.
 2. Factura: Almacenará el número de factura (identificador único), fecha, importe y una referencia al proveedor al que pertenece.
 
-```
+```mermaid
 erDiagram
     SUPPLIER ||--o{ INVOICE : "has"
 
